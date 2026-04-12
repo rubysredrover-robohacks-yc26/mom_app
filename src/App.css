@@ -162,6 +162,24 @@ body {
 }
 .logout-btn:hover { border-color: var(--red); background: rgba(239,68,68,0.05); }
 
+/* ── Activity Feed ── */
+.activity-feed { display: flex; flex-direction: column; gap: 0.4rem; }
+.activity-item {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  padding: 0.7rem 0.8rem; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 12px; border-left: 3px solid var(--border);
+}
+.activity-manipulation { border-left-color: var(--blue); }
+.activity-navigation { border-left-color: var(--green); }
+.activity-score { border-left-color: var(--green); }
+.activity-alert { border-left-color: var(--yellow); }
+.activity-notification { border-left-color: #a855f7; }
+.activity-observation { border-left-color: #8a8580; }
+.activity-icon { font-size: 1.1rem; flex-shrink: 0; padding-top: 0.1rem; }
+.activity-content { flex: 1; }
+.activity-action { font-size: 0.82rem; font-weight: 500; display: block; }
+.activity-time { font-size: 0.68rem; color: #8a8580; display: block; margin-top: 0.15rem; }
+
 /* ── Hero ── */
 .hero {
   padding: 2.5rem 1.2rem 1.5rem;

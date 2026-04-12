@@ -37,9 +37,23 @@ const DEMO = {
     { name: 'Play music', detail: 'Spotify · Apple Music', on: true },
     { name: 'Unlock front door', detail: "Requires Mom's approval each time", on: false },
   ],
+  activity: [
+    { time: '4:52pm', icon: '\u{270F}\u{FE0F}', action: 'Picked up pen from desk', type: 'manipulation' },
+    { time: '4:48pm', icon: '\u{1F6B6}', action: 'Navigated to kitchen', type: 'navigation' },
+    { time: '4:45pm', icon: '\u{1F7E2}', action: 'Ruby Score: 87 — doing great', type: 'score' },
+    { time: '4:30pm', icon: '\u{1F48A}', action: 'Delivered medication to Ruby', type: 'manipulation' },
+    { time: '4:15pm', icon: '\u{26A0}\u{FE0F}', action: 'Frustration detected (motor, not emotional)', type: 'alert' },
+    { time: '4:00pm', icon: '\u{1F7E2}', action: 'Ruby Score: 91 — doing great', type: 'score' },
+    { time: '3:45pm', icon: '\u{1F6B6}', action: 'Navigated to living room', type: 'navigation' },
+    { time: '3:30pm', icon: '\u{1F4F1}', action: 'Sent update to Mom', type: 'notification' },
+    { time: '3:15pm', icon: '\u{1F50D}', action: 'Found Ruby\'s cup on coffee table', type: 'observation' },
+    { time: '2:15pm', icon: '\u{1F7E1}', action: 'Ruby Score dropped to 35 — motor difficulty', type: 'alert' },
+    { time: '1:00pm', icon: '\u{1F3B5}', action: 'Playing Ruby\'s playlist', type: 'action' },
+    { time: '12:45pm', icon: '\u{1F6B6}', action: 'Navigated to dining room', type: 'navigation' },
+  ],
 }
 
-type View = 'home' | 'today' | 'access' | 'settings'
+type View = 'home' | 'today' | 'activity' | 'access' | 'settings'
 
 // Fallback color mapping (used in demo mode or when API hasn't responded yet)
 function scoreToHex(score: number): string {
@@ -383,8 +397,8 @@ function App() {
       <nav className="bottom-nav">
         <NavItem icon={'\u{1F3E0}'} label="Home" active={view === 'home'} onClick={() => setView('home')} />
         <NavItem icon={'\u{1F4CA}'} label="Today" active={view === 'today'} onClick={() => setView('today')} />
+        <NavItem icon={'\u{1F4DD}'} label="Activity" active={view === 'activity'} onClick={() => setView('activity')} />
         <NavItem icon={'\u{1F512}'} label="Access" active={view === 'access'} onClick={() => setView('access')} />
-        <NavItem icon={'\u{2699}\u{FE0F}'} label="Settings" active={view === 'settings'} onClick={() => setView('settings')} />
       </nav>
     </div>
   )
