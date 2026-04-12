@@ -39,15 +39,15 @@ const DEMO = {
   ],
 }
 
-type MoodColor = 'green' | 'blue' | 'yellow' | 'purple' | 'red'
 type View = 'home' | 'today' | 'access' | 'settings'
 
-function scoreToColor(score: number): MoodColor {
-  if (score >= 80) return 'green'
-  if (score >= 60) return 'blue'
-  if (score >= 40) return 'yellow'
-  if (score >= 20) return 'purple'
-  return 'red'
+// Fallback color mapping (used in demo mode or when API hasn't responded yet)
+function scoreToHex(score: number): string {
+  if (score >= 80) return '#22c55e'
+  if (score >= 60) return '#3b82f6'
+  if (score >= 40) return '#eab308'
+  if (score >= 20) return '#a855f7'
+  return '#ef4444'
 }
 
 function scoreToMessage(score: number): string {
@@ -66,8 +66,13 @@ function scoreToLevel(score: number): string {
   return 'alert'
 }
 
-const COLOR_MAP: Record<MoodColor, string> = {
-  green: '#22c55e', blue: '#3b82f6', yellow: '#eab308', purple: '#a855f7', red: '#ef4444'
+// CSS class for hero gradient (mapped from hex)
+function hexToColorClass(hex: string): string {
+  const map: Record<string, string> = {
+    '#22c55e': 'green', '#3b82f6': 'blue', '#eab308': 'yellow',
+    '#a855f7': 'purple', '#ef4444': 'red',
+  }
+  return map[hex] || 'green'
 }
 
 function App() {
@@ -79,6 +84,7 @@ function App() {
 
   const [view, setView] = useState<View>('home')
   const [score, setScore] = useState(DEMO.score)
+  const [hex, setHex] = useState(scoreToHex(DEMO.score))
   const [components, setComponents] = useState(DEMO.components)
   const [connected, setConnected] = useState(DEMO_MODE)
   const [beaconActive, setBeaconActive] = useState(false)
@@ -116,18 +122,18 @@ function App() {
     setView('home')
   }
 
-  const color = scoreToColor(score)
+  const color = hexToColorClass(hex)
   const message = scoreToMessage(score)
-  const hex = COLOR_MAP[color]
 
-  // Fetch from MARS API
+  // Fetch from MARS API — color comes from the robot
   useEffect(() => {
     if (DEMO_MODE || !user) return
     const fetchScore = async () => {
       try {
-        const res = await fetch(`${API_BASE}/api/mood`)
+        const res = await fetch(`${API_BASE}/api/score`)
         const data = await res.json()
-        if (data.score) setScore(data.score)
+        if (data.score != null) setScore(data.score)
+        if (data.hex) setHex(data.hex)
         if (data.components) setComponents(data.components)
         setConnected(true)
       } catch { setConnected(false) }
@@ -264,7 +270,7 @@ function App() {
               {DEMO.history.map((entry, i) => (
                 <div key={i} className="tl-row">
                   <span className="tl-time">{entry.time}</span>
-                  <div className="tl-dot" style={{ background: COLOR_MAP[scoreToColor(entry.score)] }} />
+                  <div className="tl-dot" style={{ background: scoreToHex(entry.score) }} />
                   <div className="tl-content">
                     <span className="tl-score"><strong>{entry.score}</strong> — {scoreToLevel(entry.score)}</span>
                     <span className="tl-note">{entry.note}</span>
